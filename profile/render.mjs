@@ -1381,7 +1381,7 @@ function levelToIndex(levelStr, count) {
 
 async function renderStreakCard(config, theme, mode, ghData) {
   const W = 1280;
-  const H = 296;
+  const H = 314;
   const weeks = ghData.calendar?.weeks ?? [];
   const totalContrib = ghData.calendar?.totalContributions ?? 0;
   const streaks = ghData.streaks ?? {
@@ -1394,8 +1394,9 @@ async function renderStreakCard(config, theme, mode, ghData) {
   const longestDates = streaks.longest?.dates ?? [];
   const longestIndexMap = new Map(longestDates.map((d, i) => [d, i]));
 
-  const titleText = 'CONTRIBUTIONS & STREAK';
+  const titleText = '$ git log --since="1 year ago"';
   const sampleText = ghData.isSample ? 'Sample data' : '';
+  const captionText = 'outlined squares = longest streak';
   const totalNum = formatNumber(totalContrib);
   const totalRange = formatDateRange(streaks.rangeStart, streaks.rangeEnd);
   const curNum = `${streaks.current.length} ${streaks.current.length === 1 ? 'day' : 'days'}`;
@@ -1410,12 +1411,12 @@ async function renderStreakCard(config, theme, mode, ghData) {
       : 'No streak yet';
 
   const months = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
-  const dayLabels = ['Mon', 'Wed', 'Fri'];
-  const statLabels = ['Total Contributions', 'Current Streak', 'Longest Streak', 'Less', 'More'];
+  const statLabels = ['total contributions', 'current streak', 'longest streak'];
 
   const regChars =
     titleText +
     sampleText +
+    captionText +
     totalNum +
     totalRange +
     curNum +
@@ -1423,16 +1424,15 @@ async function renderStreakCard(config, theme, mode, ghData) {
     longNum +
     longRange +
     months.join('') +
-    dayLabels.join('') +
     statLabels.join('');
-  const boldChars = titleText + totalNum + curNum + longNum + 'Longest Streak';
+  const boldChars = titleText + totalNum + curNum + longNum;
   const fontCss = await buildFontFaceCss(regChars, boldChars);
 
   const cycle = 14;
-  const gridX = 64;
+  const gridX = 36;
   const gridY = 98;
-  const cell = 15;
-  const sq = 12;
+  const cell = 15.6;
+  const sq = 12.2;
   const weekBuckets = 27;
 
   const weekDelayCss = Array.from({ length: weekBuckets }, (_, i) => {
@@ -1464,13 +1464,13 @@ async function renderStreakCard(config, theme, mode, ghData) {
     }
     @keyframes sLit{
       0%{opacity:0;transform:scale(.5)}
-      3%{opacity:1;transform:scale(1.22)}
+      3%{opacity:1;transform:scale(1.2)}
       6%,80%{opacity:1;transform:scale(1)}
       88%,100%{opacity:0;transform:scale(.5)}
     }
     @keyframes sRing{
       0%{opacity:0;transform:scale(.6)}
-      3%{opacity:1;transform:scale(1.18)}
+      3%{opacity:1;transform:scale(1.16)}
       7%,80%{opacity:.95;transform:scale(1)}
       88%,100%{opacity:0;transform:scale(.6)}
     }
@@ -1490,21 +1490,23 @@ async function renderStreakCard(config, theme, mode, ghData) {
 
   for (let wi = 0; wi < weeks.length; wi++) {
     const w = weeks[wi];
-    const x = gridX + wi * cell;
+    const x = +(gridX + wi * cell).toFixed(1);
     const bucket = Math.min(weekBuckets - 1, Math.floor((wi / Math.max(1, weeks.length)) * weekBuckets));
 
     if (w.firstDay) {
       const m = Number(w.firstDay.split('-')[1]) - 1;
-      if (m !== lastMonth && wi < weeks.length - 1) {
+      if (m !== lastMonth && wi > 0 && wi < weeks.length - 1) {
         lastMonth = m;
         monthLabelsSvg.push(
-          `<text x="${x}" y="${gridY - 12}" class="f-reg" font-size="11" fill="${theme.secondary}">${months[m]}</text>`,
+          `<text x="${x}" y="${gridY - 12}" class="f-reg" font-size="11.5" fill="${theme.secondary}">${months[m]}</text>`,
         );
+      } else if (wi === 0) {
+        lastMonth = m;
       }
     }
 
     for (const day of w.contributionDays) {
-      const y = gridY + day.weekday * cell;
+      const y = +(gridY + day.weekday * cell).toFixed(1);
       const lvl = levelToIndex(day.contributionLevel, day.contributionCount);
       const fill = theme.squares[lvl];
       const sIdx = longestIndexMap.get(day.date);
@@ -1514,72 +1516,53 @@ async function renderStreakCard(config, theme, mode, ghData) {
       );
 
       if (sIdx !== undefined) {
-        const highlightFill = mode === 'light' ? theme.squares[4] : theme.squares[4];
-        const ringColor = mode === 'light' ? theme.squares[3] : '#FFD0CE';
+        const highlightFill = theme.squares[4];
+        const ringColor = mode === 'light' ? theme.text : '#FFF2F0';
         gridSvg.push(
           `<rect x="${x}" y="${y}" width="${sq}" height="${sq}" rx="2.5" fill="${highlightFill}" class="sfire ls${sIdx}"/>`,
         );
         gridSvg.push(
-          `<rect x="${(x - 1).toFixed(1)}" y="${(y - 1).toFixed(1)}" width="${sq + 2}" height="${sq + 2}" rx="3.2" fill="none" stroke="${ringColor}" stroke-width="1.3" class="sring ls${sIdx}"/>`,
+          `<rect x="${(x - 1).toFixed(1)}" y="${(y - 1).toFixed(1)}" width="${(sq + 2).toFixed(1)}" height="${(sq + 2).toFixed(1)}" rx="3.2" fill="none" stroke="${ringColor}" stroke-width="1.5" class="sring ls${sIdx}"/>`,
         );
       }
     }
   }
 
-  const rightX = 916;
-  const legendY = gridY + 7 * cell + 28;
+  const rightX = 918;
+  const captionY = Math.round(gridY + 7 * cell + 34);
+  const accentNum = mode === 'light' ? theme.squares[3] : theme.squares[3];
 
   const body = `
   <rect x="0.5" y="0.5" width="${W - 1}" height="${H - 1}" rx="16" fill="${theme.card}" stroke="${theme.border}" stroke-width="1"/>
-  <rect x="28" y="24" width="12" height="12" rx="2.5" fill="${theme.squares[4]}"/>
-  <text x="50" y="35" class="f-bold" font-size="15" letter-spacing="1" fill="${theme.text}">${esc(titleText)}</text>
-  ${ghData.isSample ? sampleBadge(rightX - 134, 19, theme) : ''}
+  <text x="36" y="42" class="f-bold" font-size="17" fill="${theme.text}">${esc(titleText)}</text>
+  ${ghData.isSample ? sampleBadge(rightX - 134, 24, theme) : ''}
 
-  <!-- Month & weekday labels -->
+  <!-- Month labels -->
   ${monthLabelsSvg.join('')}
-  <text x="${gridX - 10}" y="${gridY + 1 * cell + 9.5}" text-anchor="end" class="f-reg" font-size="10.5" fill="${theme.secondary}">Mon</text>
-  <text x="${gridX - 10}" y="${gridY + 3 * cell + 9.5}" text-anchor="end" class="f-reg" font-size="10.5" fill="${theme.secondary}">Wed</text>
-  <text x="${gridX - 10}" y="${gridY + 5 * cell + 9.5}" text-anchor="end" class="f-reg" font-size="10.5" fill="${theme.secondary}">Fri</text>
 
   <!-- 53-week contribution calendar -->
   <g>${gridSvg.join('')}</g>
 
-  <!-- Less..More legend -->
-  <g transform="translate(${gridX}, ${legendY})">
-    <text x="0" y="10" class="f-reg" font-size="11" fill="${theme.secondary}">Less</text>
-    ${theme.squares
-      .map(
-        (c, i) =>
-          `<rect x="${36 + i * 16}" y="0" width="12" height="12" rx="2.5" fill="${c}"/>`,
-      )
-      .join('')}
-    <text x="122" y="10" class="f-reg" font-size="11" fill="${theme.secondary}">More</text>
+  <!-- Bottom caption -->
+  <text x="${gridX}" y="${captionY}" class="f-reg" font-size="12" fill="${theme.secondary}">${esc(captionText)}</text>
+
+  <!-- Right metrics panel (explicit x/y so CSS transform never overrides SVG translate) -->
+  <g class="sblock sb0">
+    <text x="${rightX}" y="60" class="f-reg" font-size="13" fill="${theme.secondary}">total contributions</text>
+    <text x="${rightX}" y="94" class="f-bold" font-size="30" fill="${accentNum}">${esc(totalNum)}</text>
+    <text x="${rightX}" y="114" class="f-reg" font-size="12" fill="${theme.secondary}">${esc(totalRange)}</text>
   </g>
 
-  <!-- Right metrics panel -->
-  <line x1="${rightX - 24}" y1="26" x2="${rightX - 24}" y2="${H - 26}" stroke="${theme.border}" stroke-width="1"/>
-
-  <g class="sblock sb0" transform="translate(${rightX}, 34)">
-    <text x="0" y="12" class="f-reg" font-size="11.5" fill="${theme.secondary}">Total Contributions</text>
-    <text x="0" y="42" class="f-bold" font-size="26" fill="${theme.text}">${esc(totalNum)}</text>
-    <text x="0" y="60" class="f-reg" font-size="11" fill="${theme.secondary}">${esc(totalRange)}</text>
+  <g class="sblock sb1">
+    <text x="${rightX}" y="152" class="f-reg" font-size="13" fill="${theme.secondary}">current streak</text>
+    <text x="${rightX}" y="186" class="f-bold" font-size="30" fill="${accentNum}">${esc(curNum)}</text>
+    <text x="${rightX}" y="206" class="f-reg" font-size="12" fill="${theme.secondary}">${esc(curRange)}</text>
   </g>
 
-  <line x1="${rightX}" y1="110" x2="${W - 32}" y2="110" stroke="${theme.border}" stroke-width="1"/>
-
-  <g class="sblock sb1" transform="translate(${rightX}, 122)">
-    <text x="0" y="12" class="f-reg" font-size="11.5" fill="${theme.secondary}">Current Streak</text>
-    <text x="0" y="40" class="f-bold" font-size="22" fill="${theme.text}">${esc(curNum)}</text>
-    <text x="0" y="58" class="f-reg" font-size="11" fill="${theme.secondary}">${esc(curRange)}</text>
-  </g>
-
-  <line x1="${rightX}" y1="194" x2="${W - 32}" y2="194" stroke="${theme.border}" stroke-width="1"/>
-
-  <g class="sblock sb2" transform="translate(${rightX}, 206)">
-    <rect x="0" y="2" width="10" height="10" rx="2" fill="${theme.squares[4]}"/>
-    <text x="18" y="12" class="f-bold" font-size="11.5" fill="${theme.squares[4]}">Longest Streak</text>
-    <text x="0" y="40" class="f-bold" font-size="22" fill="${theme.squares[4]}">${esc(longNum)}</text>
-    <text x="0" y="58" class="f-reg" font-size="11" fill="${theme.secondary}">${esc(longRange)}</text>
+  <g class="sblock sb2">
+    <text x="${rightX}" y="244" class="f-reg" font-size="13" fill="${theme.secondary}">longest streak</text>
+    <text x="${rightX}" y="278" class="f-bold" font-size="30" fill="${accentNum}">${esc(longNum)}</text>
+    <text x="${rightX}" y="298" class="f-reg" font-size="12" fill="${theme.secondary}">${esc(longRange)}</text>
   </g>
   `;
 
