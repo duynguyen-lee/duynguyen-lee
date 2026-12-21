@@ -1,0 +1,125 @@
+{
+  "username": "duynguyen-lee",
+  "name": "DUY NGUYEN",
+  "role": "Full-Stack Developer solving enterprise problems",
+  "location": "Espoo, Finland",
+  "avatar": "profile/avatar.jpg",
+  "about": [
+    {
+      "message": "feat(self): build coding fundamentals & personal brand without over-relying on AI",
+      "date": "Now"
+    },
+    {
+      "message": "chore(week): follow plan consistently — Spanish, 10 pages/day, 3 uploads/wk, ML, SDLC, MVC & Clean Architecture",
+      "date": "This week"
+    },
+    {
+      "message": "feat(sanyo): built web_app & contributed to mobile_app technician rewards system — points per maintenance exchanged for cash/items",
+      "date": "2026"
+    },
+    {
+      "message": "init: started fully immersing in technology at the beginning of 2026",
+      "date": "Jan 2026"
+    }
+  ],
+  "stack": [
+    { "name": "TypeScript", "icon": "typescript" },
+    { "name": "JavaScript", "icon": "javascript" },
+    { "name": "Python", "icon": "python" },
+    { "name": "Java", "icon": "java" },
+    { "name": "React", "icon": "react" },
+    { "name": "Next.js", "icon": "nextdotjs" },
+    { "name": "Node.js", "icon": "nodedotjs" },
+    { "name": "SQL Server", "icon": "sqlserver" },
+    { "name": "C++", "icon": "cplusplus" },
+    { "name": "PostgreSQL", "icon": "postgresql" },
+    { "name": "FastAPI", "icon": "fastapi" },
+    { "name": "LangChain", "icon": "langchain" },
+    { "name": "Flutter", "icon": "flutter" },
+    { "name": "Docker", "icon": "docker" },
+    { "name": "Git", "icon": "git" },
+    { "name": "Solidity", "icon": "solidity" }
+  ],
+  "projects": [
+    {
+      "name": "sanyo-technician-rewards",
+      "description": "Web app & mobile app for Sanyo rewarding technicians with points for successful maintenance, redeemable for cash or items.",
+      "language": "Full-Stack",
+      "tags": ["web-app", "mobile-app", "enterprise"],
+      "url": "https://github.com/duynguyen-lee",
+      "status": "Shipped"
+    },
+    {
+      "name": "coding-fundamentals",
+      "description": "Building core programming skills, software lifecycle, MVC & Clean Architecture from first principles.",
+      "language": "Architecture",
+      "tags": ["mvc", "clean-arch", "sdlc"],
+      "url": "https://github.com/duynguyen-lee",
+      "status": "Learning"
+    },
+    {
+      "name": "machine-learning-track",
+      "description": "Exploring machine learning fundamentals through daily study and structured weekly practice.",
+      "language": "ML",
+      "tags": ["machine-learning", "study", "2026"],
+      "url": "https://github.com/duynguyen-lee",
+      "status": "Learning"
+    },
+    {
+      "name": "next-project-slot",
+      "description": "More public repositories coming soon — update profile/config.json to feature new builds.",
+      "language": "Upcoming",
+      "tags": ["wip", "open-source", "github"],
+      "url": "https://github.com/duynguyen-lee?tab=repositories",
+      "status": "Planned"
+    }
+  ],
+  "links": [
+    {
+      "name": "GitHub",
+      "handle": "@duynguyen-lee",
+      "url": "https://github.com/duynguyen-lee",
+      "icon": "github"
+    },
+    {
+      "name": "LinkedIn",
+      "handle": "in/duynguyenle",
+      "url": "https://www.linkedin.com/in/duynguyenle",
+      "icon": "linkedin"
+    },
+    {
+      "name": "YouTube",
+      "handle": "@zaydenlee03",
+      "url": "https://www.youtube.com/@zaydenlee03",
+      "icon": "youtube"
+    },
+    {
+      "name": "Instagram",
+      "handle": "@zaydenlee03",
+      "url": "https://www.instagram.com/zaydenlee03/",
+      "icon": "instagram"
+    },
+    {
+      "name": "Email",
+      "handle": "leduy161228@gmail.com",
+      "url": "mailto:leduy161228@gmail.com",
+      "icon": "email"
+    }
+  ],
+  "theme": {
+    "light": {
+      "card": "#FBF3EC",
+      "border": "#EAD3CC",
+      "text": "#1E0B0C",
+      "secondary": "#7A5E5A",
+      "squares": ["#F1E2DD", "#F7C6BF", "#F08A80", "#E1141A", "#9A0B10"]
+    },
+    "dark": {
+      "card": "#140A0B",
+      "border": "#2E1A1C",
+      "text": "#FBF3EC",
+      "secondary": "#A98F8B",
+      "squares": ["#24100F", "#5A0D12", "#9A1218", "#E1141A", "#FF5A5E"]
+    }
+  }
+}
